@@ -88,6 +88,8 @@ body.notr .tr{display:none}
 .opts button.wrong{background:#dc2626;border-color:#dc2626;color:#fff}
 .score{font-weight:800;font-size:20px;margin-top:8px}
 .msg{background:#fef9c3;color:#713f12;border-radius:14px;padding:10px 14px;margin:10px 0;display:none}
+.visits{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:6px auto 2px;font-size:14px;font-weight:700;color:var(--mut)}
+.visits img{height:20px;border-radius:4px;direction:ltr}
 .ded{max-width:720px;margin:14px auto 4px;padding:12px 18px;text-align:center;font-size:18px;font-weight:700;line-height:1.7;color:#92400e;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1.5px solid #fcd34d;border-radius:16px;box-shadow:0 2px 10px rgba(146,64,14,.08)}
 :root[data-theme=dark] .ded{color:#fde68a;background:#2a2113;border-color:#78591c}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ded{color:#fde68a;background:#2a2113;border-color:#78591c}}
@@ -115,6 +117,7 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}
   <div class="prog" title="تقدّمك"><i id="pb"></i></div>
 </header>
 <div class="ded">هذا المحتوى رحمة عن روح الوالد 🤍</div>
+<div class="visits" id="visits"><span>👀 عدد زوار الموقع</span><img src="https://hits.sh/aymanhamza.github.io/toefl-words.svg?view=today-total&amp;style=flat-square&amp;label=visitors%20%28today%20%2F%20total%29&amp;color=2563eb&amp;labelColor=475569" alt="" height="20" loading="eager" onerror="this.parentNode.style.display='none'"></div>
 <main id="main"></main>
 <footer>هذا المحتوى رحمة عن روح الوالد 🤍<br><small>TOEFL Words · Level 1 + Level 2</small></footer>
 <script>
