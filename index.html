@@ -123,17 +123,28 @@ footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}
 <div class="visits" id="visits" hidden><span>👀 عدد زوار الموقع: <b id="vcount" dir="ltr"></b></span></div>
 <script>
 (function(){
-  var GC = "https://toefl-words.goatcounter.com";
+  /* Pageviews go to the dashboard as usual. The number shown counts each device once, ever:
+     the first visit sends one "unique-visitor" event and remembers that it did. */
+  var GC = "https://toefl-words.goatcounter.com", KEY = "toefl-visitor-counted", PATH = "unique-visitor";
+  function seen(){ try{ return !!localStorage.getItem(KEY); }catch(e){ return false; } }
+  function mark(){ try{ localStorage.setItem(KEY, String(Date.now())); }catch(e){} }
   function show(){
     var x = new XMLHttpRequest();
-    x.open("GET", GC + "/counter/TOTAL.json?t=" + Date.now());
-    x.onload = function(){ try{ var c = JSON.parse(x.responseText).count; if(c){ document.getElementById("vcount").textContent = c; document.getElementById("visits").hidden = false; } }catch(e){} };
+    x.open("GET", GC + "/counter/" + PATH + ".json?t=" + Date.now());
+    x.onload = function(){ try{ if(x.status !== 200) return; var c = JSON.parse(x.responseText).count; if(c && c !== "0"){ document.getElementById("vcount").textContent = c; document.getElementById("visits").hidden = false; } }catch(e){} };
     x.send();
   }
   var sc = document.createElement("script");
   sc.async = true; sc.src = "https://gc.zgo.at/count.js";
   sc.setAttribute("data-goatcounter", GC + "/count");
-  sc.onload = function(){ setTimeout(show, 800); };
+  sc.onload = function(){
+    var first = !seen();
+    if(first){ var t = 0, iv = setInterval(function(){
+      if(window.goatcounter && window.goatcounter.count){ clearInterval(iv);
+        window.goatcounter.count({path: PATH, title: "Unique visitor", event: true}); mark(); setTimeout(show, 2500); }
+      else if(++t > 40){ clearInterval(iv); show(); } }, 100); }
+    else setTimeout(show, 500);
+  };
   sc.onerror = show;
   document.head.appendChild(sc);
 })();
